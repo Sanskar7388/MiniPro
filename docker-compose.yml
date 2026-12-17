@@ -1,0 +1,39 @@
+services:
+  api:
+    build: .
+    container_name: claimsense-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      - LLM_MODE=${LLM_MODE:-MOCK}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - CLAIMSENSE_API_KEY=${CLAIMSENSE_API_KEY:-dev-api-key-123}
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  streamlit:
+    build: .
+    container_name: claimsense-ui
+    command: ["streamlit", "run", "ui/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://api:8000
+      - CLAIMSENSE_API_KEY=${CLAIMSENSE_API_KEY:-dev-api-key-123}
+    depends_on:
+      api:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    container_name: claimsense-redis
+    profiles: ["scale"]
+    ports:
+      - "6379:6379"

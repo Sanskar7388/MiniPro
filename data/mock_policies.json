@@ -1,0 +1,50 @@
+{
+  "POL-1001": {
+    "policy_id": "POL-1001",
+    "holder_name": "Aarav Sharma",
+    "vehicle_number": "MH12AB1001",
+    "vehicle_cc": 1200,
+    "idv": 650000.0,
+    "start_date": "2026-01-01",
+    "end_date": "2026-12-31",
+    "status": "ACTIVE",
+    "avg_claim_amount": 25000.0,
+    "engine_protect": false
+  },
+  "POL-1002": {
+    "policy_id": "POL-1002",
+    "holder_name": "Priya Nair",
+    "vehicle_number": "KA05CD2002",
+    "vehicle_cc": 1600,
+    "idv": 1100000.0,
+    "start_date": "2026-03-01",
+    "end_date": "2027-02-28",
+    "status": "ACTIVE",
+    "avg_claim_amount": 35000.0,
+    "engine_protect": true
+  },
+  "POL-1003": {
+    "policy_id": "POL-1003",
+    "holder_name": "Rohan Verma",
+    "vehicle_number": "DL08EF3003",
+    "vehicle_cc": 1400,
+    "idv": 500000.0,
+    "start_date": "2025-01-01",
+    "end_date": "2025-12-31",
+    "status": "EXPIRED",
+    "avg_claim_amount": 22000.0,
+    "engine_protect": false
+  },
+  "POL-1004": {
+    "policy_id": "POL-1004",
+    "holder_name": "Sneha Patel",
+    "vehicle_number": "GJ01GH4004",
+    "vehicle_cc": 1200,
+    "idv": 580000.0,
+    "start_date": "2026-11-25",
+    "end_date": "2027-11-24",
+    "status": "ACTIVE",
+    "avg_claim_amount": 20000.0,
+    "engine_protect": false
+  }
+}
